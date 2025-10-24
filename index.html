@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Akemy, Mi Refugio</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #fce7f3;
+            background-color: #1a0815;
+            transition: all 0.3s ease;
+            overflow-x: hidden; /* Evitar scroll horizontal por los emojis */
+        }
+        .gradient-text {
+            background-image: linear-gradient(to right, #f472b6, #e11d48); 
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+        /* Estilo para el efecto de revelado en las tarjetas */
+        .reveal-card {
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 10px rgba(225, 29, 72, 0.2); /* Sombra sutil roja */
+        }
+        .reveal-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(225, 29, 72, 0.4);
+        }
+        .reveal-content {
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: opacity 0.5s, max-height 0.5s ease-out;
+            padding-top: 0;
+        }
+        .reveal-card:hover .reveal-content {
+            opacity: 1;
+            max-height: 200px; /* Suficiente para el contenido */
+            padding-top: 1rem;
+        }
+        /* Animación para el Hero Text (cursor del Typewriter) */
+        .typewriter::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+            font-weight: 300;
+        }
+        @keyframes blink {
+            from, to { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Fondo de tulipanes para la sección de inicio */
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1549463378-b118749a3780?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80'); /* URL de Unsplash con tulipanes */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            z-index: 0;
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(26, 8, 21, 0.7), rgba(26, 8, 21, 0.9)); /* Superposición oscura */
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Estilos y animaciones para los emojis flotantes */
+        .floating-emoji {
+            position: absolute;
+            font-size: 2rem; /* Tamaño de los emojis */
+            pointer-events: none; /* Para que no interfieran con clics */
+            animation: floatAndFade 8s ease-in-out forwards; /* Duración y tipo de animación */
+            opacity: 0; /* Empiezan invisibles */
+            transform: translateY(0) scale(1);
+        }
+
+        @keyframes floatAndFade {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0.5) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-50vh) scale(1.2) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="min-h-screen flex flex-col">
+
+        <header class="p-4 md:p-6 shadow-xl bg-[#2b1022]/70 backdrop-blur-sm sticky top-0 z-20">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <a href="#" class="text-2xl font-extrabold tracking-tight gradient-text">
+                    MI PRINCESA 🌷
+                </a>
+                
+                <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                    <a href="#inicio" class="hover:text-pink-400 transition">Inicio</a>
+                    <a href="#contador" class="hover:text-pink-400 transition">Nuestro Tiempo</a>
+                    <a href="#historia" class="hover:text-pink-400 transition">El Comienzo</a>
+                    <a href="#sobre-ella" class="hover:text-pink-400 transition">Mi Inspiración</a>
+                    <a href="#carta" class="hover:text-pink-400 transition">La Promesa</a>
+                </nav>
+
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg hover:bg-[#401633] focus:outline-none focus:ring-2 focus:ring-pink-500 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-[#2b1022]/90 w-full absolute top-16 z-10 rounded-b-lg">
+            <nav class="flex flex-col space-y-2 p-4 text-center">
+                <a href="#inicio" class="py-2 border-b border-[#401633] hover:text-pink-400 transition">Inicio</a>
+                <a href="#contador" class="py-2 border-b border-[#401633] hover:text-pink-400 transition">Nuestro Tiempo</a>
+                <a href="#historia" class="py-2 border-b border-[#401633] hover:text-pink-400 transition">El Comienzo</a>
+                <a href="#sobre-ella" class="py-2 border-b border-[#401633] hover:text-pink-400 transition">Mi Inspiración</a>
+                <a href="#carta" class="py-2 hover:text-pink-400 transition">La Promesa</a>
+            </nav>
+        </div>
+
+        <main id="inicio" class="flex-grow flex items-center justify-center text-center p-6 md:p-12 min-h-[70vh] hero-bg overflow-hidden">
+            <div class="max-w-5xl mx-auto space-y-6 hero-content">
+                
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter leading-tight">
+                    <span class="gradient-text">Akemy</span>,
+                </h1>
+                <p id="typewriter-text" class="typewriter text-lg md:text-3xl italic text-pink-200 max-w-3xl mx-auto h-12 md:h-16"></p>
+                <div class="pt-4">
+                    <a href="#contador" class="px-8 py-3 bg-red-600 text-white font-bold rounded-xl shadow-lg hover:bg-red-700 transition transform hover:scale-105 duration-300 focus:ring-4 focus:ring-red-500">
+                        Ver Nuestro Tiempo
+                    </a>
+                </div>
+            </div>
+        </main>
+        
+        <section id="contador" class="py-16 md:py-24 bg-[#2b1022] border-t border-red-900/50 text-center">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold mb-4">Nuestro <span class="gradient-text">Tiempo Juntos</span></h2>
+                <p class="text-pink-300 text-lg mb-8">Desde el 21 de Julio de 2025, cada segundo cuenta una parte de nuestra historia.</p>
+                
+                <div id="countdown-timer" class="flex justify-center space-x-4 md:space-x-8 text-white">
+                    <div class="p-4 md:p-6 bg-[#401633] rounded-xl shadow-lg min-w-[80px] md:min-w-[120px]">
+                        <p id="days" class="text-3xl md:text-5xl font-extrabold gradient-text">0</p>
+                        <p class="text-xs md:text-sm text-pink-200 mt-1">Días</p>
+                    </div>
+                    <div class="p-4 md:p-6 bg-[#401633] rounded-xl shadow-lg min-w-[80px] md:min-w-[120px]">
+                        <p id="hours" class="text-3xl md:text-5xl font-extrabold gradient-text">0</p>
+                        <p class="text-xs md:text-sm text-pink-200 mt-1">Horas</p>
+                    </div>
+                    <div class="p-4 md:p-6 bg-[#401633] rounded-xl shadow-lg min-w-[80px] md:min-w-[120px]">
+                        <p id="minutes" class="text-3xl md:text-5xl font-extrabold gradient-text">0</p>
+                        <p class="text-xs md:text-sm text-pink-200 mt-1">Minutos</p>
+                    </div>
+                    <div class="p-4 md:p-6 bg-[#401633] rounded-xl shadow-lg min-w-[80px] md:min-w-[120px]">
+                        <p id="seconds" class="text-3xl md:text-5xl font-extrabold gradient-text">0</p>
+                        <p class="text-xs md:text-sm text-pink-200 mt-1">Segundos</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="historia" class="py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-12">El Capítulo Cero: <span class="gradient-text">El Inicio</span></h2>
+                
+                <div class="md:flex md:space-x-8">
+                    
+                    <div class="md:w-1/2 p-8 rounded-2xl shadow-xl bg-[#2b1022] border border-[#401633] mb-8 md:mb-0">
+                        <h3 class="text-2xl font-bold mb-4 text-white">Molestias que Unen</h3>
+                        <p class="text-pink-200/80 mb-4">
+                            Todo comenzó en un lugar familiar, viendo salsa y con cierta distancia. La primera impresión fue de chispas, pero no precisamente de amor. <span class="text-red-400 font-semibold">"Al principio solo quería molestarte..."</span>
+                            <br><br>
+                            El destino se aseguró de que las conversaciones continuaran, transformando la intriga en amistad, y luego en la confesión más dulce. Lo que era oposición, se volvió <span class="text-red-400 font-semibold">conexión profunda y real.</span>
+                        </p>
+                    </div>
+
+                    <div class="md:w-1/2 p-8 rounded-2xl shadow-xl bg-[#2b1022] border border-[#401633]">
+                        <h3 class="text-2xl font-bold mb-4 text-white">Poemas de Mi Corazón</h3>
+                        <div class="space-y-4 text-pink-200/80">
+                            <blockquote class="border-l-4 border-pink-500 pl-4 italic">
+                                "Me perdí en tu mirada y no quise volver a encontrar el camino."
+                            </blockquote>
+                            <blockquote class="border-l-4 border-pink-500 pl-4 italic">
+                                "Eres mi lugar seguro, mi calma y mi razón de estar bien."
+                            </blockquote>
+                            <blockquote class="border-l-4 border-pink-500 pl-4 italic">
+                                "Eres la niña más linda que he visto, y la razón por la que mi corazón late más fuerte."
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="sobre-ella" class="py-16 md:py-24">
+             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-12">Mi <span class="gradient-text">Inspiración Diaria 💖</span></h2>
+                <p class="text-center text-pink-300 mb-8">Akemy, mueve el mouse sobre cada tarjeta (o toca en móvil) para revelar por qué eres la persona más especial.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <div class="reveal-card bg-[#2b1022]/70 p-8 rounded-2xl shadow-xl border border-[#401633]">
+                        <h3 class="text-xl font-bold mb-2 text-white flex items-center">
+                            <span class="text-red-400 mr-2">💫</span> Tu Brillo
+                        </h3>
+                        <p class="text-pink-300/60 text-sm">Pasa el mouse para ver...</p>
+                        <div class="reveal-content">
+                            <p class="italic text-pink-300 mb-2 text-sm">"Eres, sin exagerar, la niña más linda que he visto en mi vida."</p>
+                            <ul class="text-pink-200/80 list-disc list-inside ml-4 text-sm">
+                                <li>Piel color canela, cálida y preciosa.</li>
+                                <li>Ojos lindos que transmiten paz y ternura.</li>
+                                <li>Sonrisa encantadora que cambia el ánimo.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="reveal-card bg-[#2b1022]/70 p-8 rounded-2xl shadow-xl border border-[#401633]">
+                         <h3 class="text-xl font-bold mb-2 text-white flex items-center">
+                            <span class="text-red-400 mr-2">🛡️</span> Tu Esencia Valiente
+                        </h3>
+                        <p class="text-pink-300/60 text-sm">Pasa el mouse para ver...</p>
+                        <div class="reveal-content">
+                            <p class="text-pink-200/80 mb-2 text-sm">
+                                Eres fuerte, pero con un corazón muy sensible. Las heridas del pasado te hacen <span class="text-pink-400 font-semibold">más humana y valiente.</span>
+                            </p>
+                            <p class="text-pink-200/80 text-sm">
+                                Me inspiras a ser mejor persona y sabes amar con una intensidad que me desarma.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="reveal-card bg-[#2b1022]/70 p-8 rounded-2xl shadow-xl border border-[#401633]">
+                         <h3 class="text-xl font-bold mb-2 text-white flex items-center">
+                            <span class="text-red-400 mr-2">⚖️</span> Mi Equilibrio
+                        </h3>
+                        <p class="text-pink-300/60 text-sm">Pasa el mouse para ver...</p>
+                        <div class="reveal-content">
+                            <p class="text-pink-200/80 mb-2 text-sm">
+                                Eres paz, amor y el equilibrio de Dante. Nuestro reencuentro siempre es la respuesta.
+                            </p>
+                            <p class="text-pink-400 font-bold text-sm">
+                                "Aunque mi ansiedad me haga vivir un infierno, tú eres mi cielo."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="carta" class="py-16 md:py-24 bg-[#2b1022] border-t border-red-900/50">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 bg-[#2b1022]/70 p-8 rounded-3xl shadow-2xl border border-[#401633]">
+                <h2 class="text-3xl font-bold text-center mb-6">Nuestra <span class="gradient-text">Promesa Eterna</span></h2>
+                <p class="text-center text-pink-200/80 mb-8">
+                    La promesa de un amor sincero, lleno de crecimiento y apoyo mutuo.
+                </p>
+
+                <div class="space-y-6">
+                    <div>
+                        <label for="nombre-promise" class="block text-sm font-medium text-pink-300">De:</label>
+                        <input type="text" id="nombre-promise" value="Dante" disabled class="mt-1 block w-full px-4 py-3 bg-[#1a0815] border border-[#401633] rounded-lg shadow-sm cursor-not-allowed">
+                    </div>
+                    <div>
+                        <label for="mensaje-promise" class="block text-sm font-medium text-pink-300">La Promesa Sellada:</label>
+                        <textarea id="mensaje-promise" rows="6" disabled class="mt-1 block w-full px-4 py-3 bg-[#1a0815] border border-[#401633] rounded-lg shadow-sm cursor-not-allowed">
+Akemy, nuestra conexión es profunda y real. Prometo ser tu calma, celebrar tu fortaleza y amarte con la intensidad que te mereces. Te amo, hoy y siempre.
+                        </textarea>
+                    </div>
+                    <div class="pt-4 text-center">
+                        <button disabled class="w-full md:w-auto px-8 py-3 bg-gray-600 text-white font-bold rounded-xl shadow-lg cursor-not-allowed">
+                            Sello de Amor
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <footer class="p-6 mt-8 border-t border-red-900/50 text-center text-sm text-pink-300/60">
+            <div class="max-w-7xl mx-auto">
+                <p>&copy; 2025 Diseñado con Amor. Por Dante, para Akemy.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // 1. Script para el Menú Móvil
+        document.addEventListener('DOMContentLoaded', () => {
+            const button = document.getElementById('mobile-menu-button');
+            const menu = document.getElementById('mobile-menu');
+
+            button.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            const navLinks = menu.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!menu.classList.contains('hidden')) {
+                        menu.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 2. Script para el Contador de Aniversario
+        function updateCountdown() {
+            // Fecha de inicio de la relación: 21 de julio de 2025
+            const startDate = new Date("July 21, 2025 00:00:00").getTime();
+            const now = new Date().getTime();
+            const difference = now - startDate;
+
+            if (difference < 0) {
+                // Si la fecha aún no ha llegado (caso improbable basado en el perfil)
+                document.getElementById('countdown-timer').innerHTML = '<p class="text-xl text-red-400">¡Nuestra aventura está a punto de comenzar!</p>';
+                return;
+            }
+
+            // Cálculo del tiempo transcurrido
+            const oneSecond = 1000;
+            const oneMinute = oneSecond * 60;
+            const oneHour = oneMinute * 60;
+            const oneDay = oneHour * 24;
+
+            const days = Math.floor(difference / oneDay);
+            const hours = Math.floor((difference % oneDay) / oneHour);
+            const minutes = Math.floor((difference % oneHour) / oneMinute);
+            const seconds = Math.floor((difference % oneMinute) / oneSecond);
+
+            // Actualizar el DOM
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+        }
+
+        // Ejecutar inmediatamente y luego cada segundo
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // 3. Script para el Efecto Typewriter (Máquina de Escribir)
+        const phrases = [
+            "mi cielo en medio del infierno.",
+            "eres mi lugar seguro, mi calma.",
+            "la niña más linda que he visto.",
+            "mi razón para sonreír cada día."
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        const speed = 70; // Velocidad de escritura en ms
+        const delay = 1500; // Pausa antes de borrar
+
+        function typeWriter() {
+            const currentPhrase = phrases[phraseIndex];
+            const displayElement = document.getElementById('typewriter-text');
+            
+            if (charIndex < currentPhrase.length) {
+                displayElement.innerHTML += currentPhrase.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, speed);
+            } else {
+                // Termina de escribir, espera y luego borra
+                setTimeout(eraseText, delay);
+            }
+        }
+
+        function eraseText() {
+            const currentPhrase = phrases[phraseIndex];
+            const displayElement = document.getElementById('typewriter-text');
+
+            if (charIndex > 0) {
+                displayElement.innerHTML = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+                setTimeout(eraseText, speed / 2); // Borrar más rápido
+            } else {
+                // Termina de borrar, pasa a la siguiente frase
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                setTimeout(typeWriter, 500); // Pausa antes de escribir la nueva frase
+            }
+        }
+
+        // Iniciar el efecto Typewriter
+        setTimeout(typeWriter, 1000);
+
+        // 4. Script para los Emojis Flotantes
+        const emojis = ['🌷', '💖', '✨']; // Emojis que quieres que floten
+        const heroSection = document.getElementById('inicio');
+
+        function createFloatingEmoji() {
+            const emoji = document.createElement('span');
+            emoji.classList.add('floating-emoji');
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)]; // Elige un emoji al azar
+            
+            // Posición inicial aleatoria en la parte inferior de la sección hero
+            emoji.style.left = Math.random() * 100 + 'vw'; 
+            emoji.style.bottom = '0'; // Empieza desde abajo
+            
+            // Añade un delay aleatorio para que no aparezcan todos a la vez
+            emoji.style.animationDelay = Math.random() * 5 + 's';
+            
+            heroSection.appendChild(emoji);
+
+            // Eliminar el emoji después de que termine la animación para liberar recursos
+            emoji.addEventListener('animationend', () => {
+                emoji.remove();
+            });
+        }
+
+        // Generar nuevos emojis cada cierto tiempo
+        setInterval(createFloatingEmoji, 1000); // Crea un nuevo emoji cada 1 segundo
+        
+    </script>
+
+</body>
+</html>
